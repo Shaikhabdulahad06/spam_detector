@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Prediction Result</h2>
+
+<div style="background:#f8f9ff; padding:20px; border-radius:10px; margin-top:20px;">
+    <h4>Analyzed Message:</h4>
+    <div style="background:#fff; padding:10px; border-radius:5px; border:1px solid #ddd; color:#333;">
+        {{ message }}
+    </div>
+</div>
+
+<div style="margin-top:30px;">
+    <h3>Classification:</h3>
+    {% if result == 'Spam' %}
+        <div style="color:#e63946; font-size:22px; font-weight:600;">🚫 SPAM DETECTED</div>
+    {% else %}
+        <div style="color:#2a9d8f; font-size:22px; font-weight:600;">✅ SAFE EMAIL</div>
+    {% endif %}
+</div>
+
+<a href="/predict"><button style="margin-top:25px;">Check Another Email</button></a>
+{% endblock %}

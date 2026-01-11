@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body {
+        background-color: #f4f7fc;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+        background: linear-gradient(135deg, #007bff, #6610f2);
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+    }
+
+    .welcome-section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .welcome-section p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+
+    .welcome-section a {
+        background-color: white;
+        color: #007bff;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .welcome-section a:hover {
+        background-color: #f8f9fa;
+        color: #0056b3;
+    }
+
+    /* Prediction Section */
+    .predict-section {
+        max-width: 850px;
+        margin: 70px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .predict-section h2 {
+        text-align: center;
+        color: #343a40;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .predict-section form {
+        text-align: center;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        resize: none;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        background-color: #007bff;
+        border: none;
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    .result-box {
+        text-align: center;
+        margin-top: 25px;
+        padding: 15px;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+    }
+
+    .spam {
+        color: #dc3545;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .ham {
+        color: #28a745;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    footer {
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin: 50px 0 20px 0;
+    }
+</style>
+
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <h1>AI Spam Email Detector</h1>
+    <p>
+        Harness the power of Machine Learning to identify spam emails instantly.  
+        Our intelligent Naive Bayes model scans your message and tells you whether it’s safe or spam — all in seconds.
+    </p>
+    <a href="#predict-section">Start Prediction</a>
+</section>
+
+<!-- Prediction Section -->
+<section id="predict-section" class="predict-section">
+    <h2>Check Your Email Message</h2>
+    <form method="POST">
+    {% csrf_token %}
+    <textarea name="message" rows="5" placeholder="Enter your email text..." required></textarea><br>
+    <button type="submit">Predict</button>
+</form>
+
+
+    {% if result %}
+    <div class="result-box">
+        {% if result == 'Spam' %}
+            <p class="spam">🚨 This email is likely SPAM!</p>
+        {% else %}
+            <p class="ham">✅ This email appears SAFE.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+
+
+{% endblock %}
